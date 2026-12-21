@@ -1,0 +1,21 @@
+workflows:
+  keynova-android:
+    name: KEYNOVA Android Build
+    max_build_duration: 60
+
+    environment:
+      java: 17
+
+    scripts:
+      - name: Build Debug APK
+        script: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew --no-daemon assembleDebug
+          else
+            gradle --no-daemon assembleDebug
+          fi
+
+    artifacts:
+      - app/build/outputs/apk/debug/app-debug.apk
+
